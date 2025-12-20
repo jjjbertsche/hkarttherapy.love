@@ -1,0 +1,137 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
+
+const navLinks = [
+	{ label: "About Me", href: "#about" },
+	{ label: "Contact", href: "#contact" },
+];
+
+const contact = {
+	phone: "(971) 258-1596",
+	phoneHref: "tel:9712581596",
+	email: "hailee@hkarttherapy.love",
+};
+
+const description =
+	"Trauma-informed art therapy by Hailee Kendrick in Portland, OR. Integrating creativity, compassion, CBT, DBT, mindfulness, and Love Ethic principles.";
+---
+
+<Layout title="Hailee Kendrick | Art Therapy in Portland, OR" description={description} canonicalPath="/">
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="moon" aria-hidden="true"></div>
+        <h1>hailee kendrick</h1>
+        <h2>art therapy</h2>
+      </div>
+
+      <div class="nav-links-container">
+        <ul class="nav-links" aria-label="Primary">
+          {navLinks.map(({ label, href }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="gradient" aria-hidden="true"></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-content">
+        <div class="about-image" role="img" aria-label="Portrait of Hailee Kendrick"></div>
+        <h2>
+          Hi,
+          <br />
+          I'm Hailee
+        </h2>
+      </div>
+      <p>
+        Life can be messy and complicated, overwhelming and isolating. It can be hard to find the words to express what
+        you're feeling. I integrate art therapy with talk-based approaches, offering a space where you can express
+        yourself beyond words and at your own pace. We can examine the elements of your artwork and life together to
+        uncover unconscious patterns that may impact you in meeting your goals.
+      </p>
+      <p>
+        I specialize in the treatment of trauma and employ Love Ethic as my practice framework. Love Ethic, developed by
+        bell hooks, utilizes the dimensions of loving through respect, responsibility, knowledge, commitment, care, and
+        trust. I integrate several modalities like DBT, CBT, and mindfulness as tools to assist in the therapeutic
+        process.
+      </p>
+      <p>
+        My goal is to nurture a safe environment for you to explore coping skills and develop insight, which can reveal
+        patterns and empower you to meet your goals. I offer a nonjudgmental and client-centered approach grounded in
+        compassion, creativity, and collaboration. I’m honored to have worked alongside others on their journeys.
+      </p>
+      <p>
+        <a class="underline" href="/docs/hailee-kendrick-resume-2025.pdf" target="_blank" rel="noopener noreferrer">
+          Resume
+        </a>
+      </p>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-content">
+        <h2>Contact</h2>
+        <p>
+          <a href={contact.phoneHref}>{contact.phone}</a>
+        </p>
+        <p>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </p>
+
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="f1868496-4632-4d51-92e2-ccb2b483e68e" />
+          <input type="hidden" name="subject" value="hkarttherapy.love Contact Form" />
+          <input type="hidden" name="redirect" value="https://hkarttherapy.love?success=true" id="form-redirect" />
+          <label for="name">name</label>
+          <input type="text" id="name" name="name" required />
+          <label for="email">email</label>
+          <input type="email" id="email" name="email" required />
+          <label for="message">message</label>
+          <textarea id="message" name="message" required></textarea>
+          <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
+          <button type="submit">send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="success-message" id="success-message" role="alert" aria-live="polite" tabindex="-1">
+    <h2>Thank you for your message!</h2>
+    <p>I'll get back to you as soon as possible.</p>
+    <button id="close-success-message">Back to the site</button>
+  </div>
+
+  <script is:inline>
+    const redirectInput = document.getElementById('form-redirect');
+    const successBanner = document.getElementById('success-message');
+    const closeButton = document.getElementById('close-success-message');
+
+    if (redirectInput) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('success', 'true');
+      redirectInput.value = url.toString();
+    }
+
+    const toggleSuccessBanner = () => {
+      if (!successBanner) return;
+      if (window.location.search.includes('success=true')) {
+        successBanner.style.display = 'flex';
+        successBanner?.focus?.();
+      } else {
+        successBanner.style.display = 'none';
+      }
+    };
+
+    closeButton?.addEventListener('click', () => {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('success');
+      window.location.href = url.origin + url.pathname;
+    });
+
+    toggleSuccessBanner();
+  </script>
+</Layout>
+

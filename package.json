@@ -1,19 +1,21 @@
 {
   "name": "hkarttherapy.love",
-  "module": "index.ts",
+  "version": "1.0.0",
+  "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.24.0",
   "scripts": {
-    "build": "tsc && vite build",
-    "dev": "vite",
-    "preview": "vite preview"
-  },
-  "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^5.0.0"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
   },
   "dependencies": {
-    "vite": "^6.2.2"
+    "astro": "^5.16.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.6",
+    "typescript": "^5.7.3"
   }
 }

@@ -1,0 +1,52 @@
+---
+type Props = {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+};
+
+const defaultSite = new URL('https://hkarttherapy.love');
+const site = Astro.site ?? defaultSite;
+
+const {
+  title = 'Hailee Kendrick | Art Therapy in Portland, OR',
+  description = 'Trauma-informed art therapy rooted in creativity, compassion, and evidence-based care from Hailee Kendrick in Portland, Oregon.',
+  canonicalPath = '/',
+  ogImage = '/images/moon2.png',
+} = Astro.props satisfies Props;
+
+const canonicalUrl = new URL(canonicalPath, site).toString();
+const ogImageUrl = new URL(ogImage, site).toString();
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Hailee Kendrick" />
+    <meta name="theme-color" content="#7997a6" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
