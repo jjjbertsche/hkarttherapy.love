@@ -3,8 +3,13 @@ import Layout from "../layouts/Layout.astro";
 import "../styles/global.css";
 
 const navLinks = [
+	{ label: "", href: "" },
+	{ label: "", href: "" },
 	{ label: "About Me", href: "#about" },
+	// { label: "", href: "" },
 	{ label: "Contact", href: "#contact" },
+	{ label: "", href: "" },
+	{ label: "", href: "" },
 ];
 
 const contact = {
@@ -30,7 +35,7 @@ const description =
         <ul class="nav-links" aria-label="Primary">
           {navLinks.map(({ label, href }) => (
             <li>
-              <a href={href}>{label}</a>
+              {href && <a href={href}>{label}</a>}
             </li>
           ))}
         </ul>

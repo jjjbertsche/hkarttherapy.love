@@ -386,6 +386,26 @@ ul.nav-links li {
 	align-items: center;
 	justify-content: center;
 
+	&:first-of-type,
+	&:last-of-type {
+		opacity: 0.4;
+		transform: scale(0.8);
+	}
+
+	&:first-of-type {
+		transform-origin: right center;
+	}
+
+	&:last-of-type {
+		transform-origin: left center;
+	}
+
+	&:nth-of-type(2),
+	&:nth-of-type(5) {
+		opacity: 0.6;
+		transform: scale(0.9);
+	}
+
 	&::after {
 		content: "";
 		border-radius: inherit;
@@ -408,10 +428,6 @@ ul.nav-links li {
 		border-bottom: 1px dashed var(--color-text);
 		text-decoration: none;
 	}
-}
-
-ul.nav-links li:hover {
-	cursor: pointer;
 }
 
 .success-message {
