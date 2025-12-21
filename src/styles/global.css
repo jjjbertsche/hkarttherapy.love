@@ -6,6 +6,16 @@
 	--color-text-50: #1a2d3e20;
 }
 
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
 @font-face {
 	font-family: "Triplicate B";
 	src:
@@ -383,6 +393,7 @@ ul.nav-links li {
 		background-color: #ffffff1c;
 		inset: -1.3rem;
 		opacity: 0.6;
+		pointer-events: none;
 	}
 
 	a {
