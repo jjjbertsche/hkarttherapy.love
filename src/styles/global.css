@@ -444,6 +444,10 @@ ul.nav-links li:hover {
 	cursor: pointer;
 }
 
+.sx-verified-seal {
+	filter: sepia(1) grayscale(0.8) hue-rotate(176deg) saturate(9.5);
+}
+
 @media (max-width: 720px) {
 	.about-content {
 		flex-direction: column;
