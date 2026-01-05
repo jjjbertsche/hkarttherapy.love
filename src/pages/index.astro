@@ -1,22 +1,19 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import "../styles/global.css";
+import { Content as AboutMeContent } from "../content/about-me.md";
+import { Content as GreetingContent } from "../content/greeting.md";
+import { Content as ContactInfoContent } from "../content/contact-info.md";
+import { Content as ContactSuccessContent } from "../content/contact-success.md";
 
 const navLinks = [
 	{ label: "", href: "" },
 	{ label: "", href: "" },
 	{ label: "About Me", href: "#about" },
-	// { label: "", href: "" },
 	{ label: "Contact", href: "#contact" },
 	{ label: "", href: "" },
 	{ label: "", href: "" },
 ];
-
-const contact = {
-	phone: "(971) 258-1596",
-	phoneHref: "tel:9712581596",
-	email: "hailee@hkarttherapy.love",
-};
 
 const description =
 	"Trauma-informed art therapy by Hailee Kendrick in Portland, OR. Integrating creativity, compassion, CBT, DBT, mindfulness, and Love Ethic principles.";
@@ -44,29 +41,9 @@ const description =
     <section class="about" id="about">
       <div class="about-content">
         <div class="about-image" role="img" aria-label="Portrait of Hailee Kendrick"></div>
-        <h2>
-          Hi,
-          <br />
-          I'm Hailee
-        </h2>
+        <GreetingContent />
       </div>
-      <p>
-        Life can be messy and complicated, overwhelming and isolating. It can be hard to find the words to express what
-        you're feeling. I integrate art therapy with talk-based approaches, offering a space where you can express
-        yourself beyond words and at your own pace. We can examine the elements of your artwork and life together to
-        uncover unconscious patterns that may impact you in meeting your goals.
-      </p>
-      <p>
-        I specialize in the treatment of trauma and employ Love Ethic as my practice framework. Love Ethic, developed by
-        bell hooks, utilizes the dimensions of loving through respect, responsibility, knowledge, commitment, care, and
-        trust. I integrate several modalities like DBT, CBT, and mindfulness as tools to assist in the therapeutic
-        process.
-      </p>
-      <p>
-        My goal is to nurture a safe environment for you to explore coping skills and develop insight, which can reveal
-        patterns and empower you to meet your goals. I offer a nonjudgmental and client-centered approach grounded in
-        compassion, creativity, and collaboration. I’m honored to have worked alongside others on their journeys.
-      </p>
+      <AboutMeContent />
       <br />
       <br />
       <br />
@@ -87,12 +64,7 @@ const description =
     <section class="contact" id="contact">
       <div class="contact-content">
         <h2>Contact</h2>
-        <p>
-          <a href={contact.phoneHref}>{contact.phone}</a>
-        </p>
-        <p>
-          <a href={`mailto:${contact.email}`}>{contact.email}</a>
-        </p>
+        <ContactInfoContent />
 
         <form action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="f1868496-4632-4d51-92e2-ccb2b483e68e" />
@@ -112,8 +84,7 @@ const description =
   </main>
 
   <div class="success-message" id="success-message" role="alert" aria-live="polite" tabindex="-1">
-    <h2>Thank you for your message!</h2>
-    <p>I'll get back to you as soon as possible.</p>
+    <ContactSuccessContent />
     <button id="close-success-message">Back to the site</button>
   </div>
 
