@@ -32,13 +32,11 @@ const description =
       </div>
 
       <div class="nav-links-container">
-        <ul class="nav-links" aria-label="Primary">
+        <nav class="nav-links" aria-label="Primary">
           {navLinks.map(({ label, href }) => (
-            <li>
-              {href && <a href={href}>{label}</a>}
-            </li>
+              href ? <a href={href}><span>{label}</span></a> : <div />
           ))}
-        </ul>
+        </nav>
       </div>
       <div class="gradient" aria-hidden="true"></div>
     </section>
@@ -71,6 +69,8 @@ const description =
       </p>
       <br />
       <br />
+      <br />
+      <br />
       <p>
         <a class="underline" href="/docs/hailee-kendrick-resume-2025.pdf" target="_blank" rel="noopener noreferrer">
           Resume
@@ -79,7 +79,7 @@ const description =
       <p>
         <!-- Professional verification provided by Psychology Today -->
         <a href="https://www.psychologytoday.com/profile/1394850" class="sx-verified-seal"></a>
-        <script type="text/javascript" src="https://member.psychologytoday.com/verified-seal.js" data-badge="13" data-id="1394850" data-code="aHR0cHM6Ly93d3cucHN5Y2hvbG9neXRvZGF5LmNvbS9hcGkvdmVyaWZpZWQtc2VhbC9zZWFscy8xMy9wcm9maWxlLzEzOTQ4NTA/Y2FsbGJhY2s9c3hjYWxsYmFjaw=="></script>
+        <script type="text/javascript" src="https://member.psychologytoday.com/verified-seal.js" data-badge="10" data-id="1394850" data-code="aHR0cHM6Ly93d3cucHN5Y2hvbG9neXRvZGF5LmNvbS9hcGkvdmVyaWZpZWQtc2VhbC9zZWFscy8xMC9wcm9maWxlLzEzOTQ4NTA/Y2FsbGJhY2s9c3hjYWxsYmFjaw=="></script>
         <!-- End Verification -->
       </p>
     </section>
