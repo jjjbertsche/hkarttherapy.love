@@ -13,7 +13,7 @@
 		"deploy": "astro build && wrangler deploy"
 	},
 	"dependencies": {
-		"astro": "^5.16.4",
+		"astro": "^5.18.1",
 		"biome": "^0.3.3"
 	},
 	"devDependencies": {
